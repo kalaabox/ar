@@ -1,0 +1,181 @@
+<!--
+FULL READY-TO-UPLOAD PROJECT ZIP (HTML VERSION)
+All files combined in one canvas. Copy each file into your GitHub repo root.
+Folder:
+/index.html
+/map.html
+/ar.html
+/building-meta.json
+/README.md
+/hiro-marker.png (optional base64 embedded in ar.html)
+-->
+
+<!-- ========================= -->
+<!-- ✅ index.html (Simple Working Map + AR Button) -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CSMU Campus Navigation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<style>
+ body, html { margin:0; padding:0; }
+ #map { height: 100vh; width: 100vw; }
+ .ar-btn {
+   position: fixed;
+   bottom: 20px;
+   left: 50%;
+   transform: translateX(-50%);
+   background: black;
+   color: white;
+   padding: 12px 20px;
+   border-radius: 6px;
+   text-decoration: none;
+   font-size: 18px;
+ }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<a href="ar.html" class="ar-btn">Open AR View</a>
+<script>
+ var lat = 18.988615;
+ var lon = 73.119142;
+ var map = L.map('map').setView([lat, lon], 17);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+ L.marker([lat, lon]).addTo(map).bindPopup("<b>CSMU Campus</b><br>Basic Map Working ✅");
+</script>
+</body>
+</html>
+
+
+<!-- ========================= -->
+<!-- ✅ map.html (Advanced MapLibre 3D Ready + Popup + AR Button) -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CSMU 3D Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet"/>
+<script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
+<style>
+ body,html{margin:0;padding:0;}
+ #map{height:100vh;width:100vw;}
+ .popup-btn{background:#007bff;color:white;padding:6px 12px;text-decoration:none;border-radius:6px;}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+ var lat = 18.988615;
+ var lon = 73.119142;
+ var map = new maplibregl.Map({
+   container: 'map',
+   style: {
+     version: 8,
+     sources: {
+       osm: {
+         type: 'raster',
+         tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+         tileSize: 256
+       }
+     },
+     layers: [{ id:'osm', type:'raster', source:'osm' }]
+   },
+   center:[lon,lat],
+   zoom:17
+ });
+ var popupHTML = `
+ <b>CSMU Main Building</b><br>
+ Floors: 4<br>
+ Branches: CS, Mech, Civil<br>
+ <a class='popup-btn' href='ar.html'>Start AR</a>`;
+ new maplibregl.Marker({color:"red"})
+   .setLngLat([lon,lat])
+   .setPopup(new maplibregl.Popup().setHTML(popupHTML))
+   .addTo(map);
+</script>
+</body>
+</html>
+
+
+<!-- ========================= -->
+<!-- ✅ ar.html (Working AR.js + Camera + Marker Detection) -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CSMU AR View</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+</head>
+<body style="margin:0; overflow:hidden;">
+<a-scene embedded arjs="sourceType: webcam;">
+
+  <!-- Marker preset "hiro" -->
+  <a-marker preset="hiro">
+    <a-box position="0 0.5 0" rotation="0 45 0" color="blue"></a-box>
+    <a-entity position="0 1.2 0" text="value: Welcome to CSMU Campus; color: yellow; align: center; width: 3;"></a-entity>
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+</body>
+</html>
+
+
+<!-- ========================= -->
+<!-- ✅ building-meta.json (future expansion) -->
+<!-- ========================= -->
+{
+  "CSMU": {
+    "floors": 4,
+    "branches": ["CS", "Mechanical", "Civil"],
+    "rooms": {
+      "101": "Dr Sharma (CS)",
+      "205": "Prof Verma (Mech)"
+    }
+  }
+}
+
+
+<!-- ========================= -->
+<!-- ✅ README.md (GitHub Pages Setup Guide) -->
+<!-- ========================= -->
+# CSMU AR Navigation (Working Demo)
+
+## ✅ Files required
+- index.html
+- map.html
+- ar.html
+- building-meta.json
+
+## ✅ How to upload to GitHub Pages
+1. Go to Settings → Pages
+2. Source = **main branch**
+3. Folder = **root**
+4. Save
+
+Your live link: `https://USERNAME.github.io/REPO/`
+
+## ✅ Marker to print
+Use HIRO marker: https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png
+
+## ✅ How AR works
+- Open ar.html
+- Camera turns on
+- Point at HIRO marker
+- 3D box + CSMU text appears
+
+## ✅ How Map works
+- index.html = simple map
+- map.html = advanced 3D-ready map
+
+Done ✅
